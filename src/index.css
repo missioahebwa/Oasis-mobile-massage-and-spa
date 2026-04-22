@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-brand-red: #a31d24;
+  --color-brand-cream: #f5f5f0;
+  --color-brand-light: #e8e8e0;
+  --color-brand-ink: #1a1a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-brand-red;
+  }
+}
+
+.pill-image {
+  border-radius: 9999px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.card-soft {
+  @apply bg-white rounded-[32px] shadow-sm border border-black/5 p-8;
+}
+
+.btn-red {
+  @apply bg-brand-red text-white rounded-full px-8 py-3 transition-all hover:bg-brand-red/90 active:scale-95 font-medium;
+}
+
+.btn-outline-red {
+  @apply border border-brand-red text-brand-red rounded-full px-8 py-3 transition-all hover:bg-brand-red/5 active:scale-95 font-medium;
+}
+
+
