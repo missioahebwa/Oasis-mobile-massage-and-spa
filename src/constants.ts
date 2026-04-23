@@ -103,6 +103,22 @@ export const SERVICES: Service[] = [
   }
 ];
 
+export const SERVICE_AREAS = [
+  'Kololo',
+  'Ntinda',
+  'Bugolobi',
+  'Entebbe',
+  'Naguru',
+  'Mbuya',
+  'Kireka',
+  'Muyenga',
+  'Bukoto',
+  'Nsambya',
+  'Munyonyo',
+  'Ggaba',
+  'Makindye'
+];
+
 export const HOTELS = [
   'Fairway Hotel',
   'Sheraton Kampala Hotel',

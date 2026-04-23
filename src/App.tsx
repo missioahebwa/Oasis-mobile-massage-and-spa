@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
-import { SERVICES, REVIEWS, HOTELS } from './constants';
+import { SERVICES, REVIEWS, HOTELS, SERVICE_AREAS } from './constants';
 import { Service } from './types';
 import ServiceCard from './components/ServiceCard';
 import { Toaster } from 'sonner';
@@ -244,6 +244,37 @@ export default function App() {
                   <Building2 className="w-5 h-5" />
                 </div>
                 <span className="text-sm font-medium text-brand-ink/80">{hotel}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile Service Areas Section */}
+      <section className="py-32 px-6 bg-brand-cream">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-red mb-4 block">Coverage Area</span>
+            <h2 className="text-5xl md:text-6xl font-serif mb-6">Mobile Service Areas</h2>
+            <p className="max-w-2xl mx-auto text-brand-ink/60 leading-relaxed">
+              We bring our premium spa services directly to your doorstep in all major residential and commercial hubs across Kampala.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {SERVICE_AREAS.map((area, index) => (
+              <motion.div
+                key={area}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="flex items-center gap-4 p-6 bg-white rounded-2xl border border-brand-red/5 hover:border-brand-red/20 transition-all group"
+              >
+                <div className="w-10 h-10 bg-brand-cream rounded-full flex items-center justify-center text-brand-red shadow-sm group-hover:scale-110 transition-transform">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-medium text-brand-ink/80">{area}</span>
               </motion.div>
             ))}
           </div>
