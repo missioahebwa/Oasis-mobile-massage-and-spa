@@ -513,8 +513,19 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-black/5 text-xs uppercase tracking-widest opacity-40">
-            &copy; {new Date().getFullYear()} Oasis Mobile Massage & Spa. All rights reserved.
+          <div className="pt-8 border-t border-black/5 flex flex-col sm:flex-row justify-between gap-4 text-xs uppercase tracking-widest opacity-40">
+            <span>&copy; {new Date().getFullYear()} Oasis Mobile Massage & Spa. All rights reserved.</span>
+            <span>
+              Designed by{' '}
+              <a 
+                href="https://wa.me/256747412427?text=Hello%20ML%20Media%20Agency%2C%20I%20saw%20the%20Oasis%20Mobile%20Massage%20website%20and%20I%20am%20interested%20in%20your%20digital%20marketing%20and%20web%20design%20services." 
+                target="_blank" 
+                rel="noreferrer"
+                className="hover:text-brand-red transition-colors underline decoration-dotted underline-offset-4"
+              >
+                ML Media Agency
+              </a>
+            </span>
           </div>
         </div>
       </footer>
