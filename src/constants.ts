@@ -79,7 +79,7 @@ export const SERVICES: Service[] = [
     price: 200000,
     usdPrice: 67,
     category: 'massage',
-    image: 'https://ezeitung.at/wp-content/uploads/Nuru-Massage-Wien-2-1024x576.jpg',
+    image: 'https://i0.wp.com/tao-erotic-massage.ro/wp-content/uploads/2017/10/body-2-body-massage.jpg?resize=300%2C200&ssl=1',
   },
   {
     id: 'erotic-nuru',
