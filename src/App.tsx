@@ -4,12 +4,13 @@ import { SERVICES, REVIEWS, HOTELS, SERVICE_AREAS } from './constants';
 import { Service } from './types';
 import ServiceCard from './components/ServiceCard';
 import { Toaster } from 'sonner';
-import { Flower2, MapPin, Phone, Instagram, Facebook, Mail, Menu, X, CheckCircle2, Star, Quote, Building2 } from 'lucide-react';
+import { Flower2, MapPin, Phone, Instagram, Facebook, Mail, Menu, X, CheckCircle2, Star, Quote, Building2, MessageCircle } from 'lucide-react';
 import { cn } from './lib/utils';
 
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showAssistantPrompt, setShowAssistantPrompt] = useState(true);
 
   const { scrollY } = useScroll();
   const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
@@ -31,6 +32,21 @@ export default function App() {
     const phoneNumber = "256708635422";
     const message = encodeURIComponent(`Hello, I would like to book a Massage session with Oasis Mobile Massage & Spa.`);
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+  };
+
+  const handleOpenChat = () => {
+    try {
+      // @ts-ignore
+      if (window.botpress) {
+        // @ts-ignore
+        window.botpress.open();
+      } else {
+        // @ts-ignore
+        window.botpressWebChat?.sendEvent({ type: 'show' });
+      }
+    } catch (e) {
+      console.warn("Could not trigger Botpress API directly", e);
+    }
   };
 
   return (
@@ -244,6 +260,37 @@ export default function App() {
                   <Building2 className="w-5 h-5" />
                 </div>
                 <span className="text-sm font-medium text-brand-ink/80">{hotel}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile Service Areas Section */}
+      <section className="py-32 px-6 bg-brand-cream">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-red mb-4 block">Coverage Area</span>
+            <h2 className="text-5xl md:text-6xl font-serif mb-6">Mobile Service Areas</h2>
+            <p className="max-w-2xl mx-auto text-brand-ink/60 leading-relaxed">
+              We bring our premium spa services directly to your doorstep in all major residential and commercial hubs across Kampala.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {SERVICE_AREAS.map((area, index) => (
+              <motion.div
+                key={area}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="flex items-center gap-4 p-6 bg-white rounded-2xl border border-brand-red/5 hover:border-brand-red/20 transition-all group"
+              >
+                <div className="w-10 h-10 bg-brand-cream rounded-full flex items-center justify-center text-brand-red shadow-sm group-hover:scale-110 transition-transform">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-medium text-brand-ink/80">{area}</span>
               </motion.div>
             ))}
           </div>
@@ -529,6 +576,75 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Botpress Assistant Indicator */}
+      <AnimatePresence>
+        {showAssistantPrompt && (
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            animate={{ 
+              opacity: 1, 
+              y: 0, 
+              scale: 1,
+              transition: {
+                type: "spring",
+                stiffness: 260,
+                damping: 20,
+                delay: 1.5
+              }
+            }}
+            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            whileHover={{ y: -4 }}
+            className="fixed bottom-24 right-6 z-50 flex items-center gap-2 cursor-pointer select-none"
+            onClick={handleOpenChat}
+          >
+            <div className="relative flex items-center justify-center">
+              {/* Glowing aura */}
+              <span className="absolute inline-flex h-full w-full rounded-full bg-brand-red/10 animate-ping opacity-75" />
+              
+              {/* Animated Pill Container */}
+              <motion.div 
+                animate={{
+                  y: [0, -6, 0],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="flex items-center gap-2.5 bg-white py-2.5 px-4 rounded-full shadow-[0_10px_25px_-5px_rgba(197,48,48,0.2)] border border-brand-red/10 cursor-pointer"
+              >
+                {/* Avatar / Linda visual */}
+                <div className="relative w-8 h-8 rounded-full bg-brand-cream border border-brand-red/25 flex items-center justify-center shrink-0">
+                  <span className="text-sm">🧘‍♀️</span>
+                  <span className="absolute bottom-0 right-0 block h-2 w-2 rounded-full bg-green-500 ring-2 ring-white animate-pulse" />
+                </div>
+                
+                <div className="flex flex-col text-left">
+                  <span className="text-[10px] font-bold tracking-wider text-brand-red uppercase">Assistant</span>
+                  <span className="text-[13px] font-semibold text-brand-ink/90 leading-tight">Talk to Linda</span>
+                </div>
+
+                <div className="ml-1 w-6 h-6 rounded-full bg-brand-red/5 flex items-center justify-center text-brand-red hover:bg-brand-red/10 transition-colors">
+                  <MessageCircle className="w-3.5 h-3.5" />
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Dismiss Button */}
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowAssistantPrompt(false);
+              }}
+              className="w-5 h-5 bg-white/95 backdrop-blur rounded-full shadow-md border border-neutral-100 flex items-center justify-center text-brand-ink/40 hover:text-brand-ink/80 hover:scale-105 transition-all shrink-0"
+              title="Dismiss"
+            >
+              <X className="w-2.5 h-2.5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
